@@ -1,0 +1,904 @@
+/* ========================================================================
+   KOPI BANUA - css/style.css
+   Urutan berkas: reset, variabel, dasar dan tipografi, komponen, media query.
+   Pendekatan mobile-first: gaya dasar dibuat untuk ponsel, lalu disesuaikan
+   pada layar tablet dan desktop melalui media query di bagian paling bawah.
+   ======================================================================== */
+
+/* ===================== 1. RESET DASAR (PERTEMUAN 4) =====================*/
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/*===================== 2. VARIABEL MEREK (PERTEMUAN 4) =====================*/
+:root {
+  --utama: #1F3A5F;
+  --aksen: #3A6EA5;
+  --aksen-gelap: #274C7A;
+  --teks: #1E2A38;
+  --teks-lembut: #5A6B7D;
+  --teks-tombol: #FFFFFF;
+  --latar: #F5F9FF;
+  --latar-alt: #DCEBFB;
+  --kartu: #FFFFFF;
+  --garis: #D3E4F6;
+  --garis-isian: #A9C5E3;
+  --kepala-tabel: #35628F;
+  --latar-kaki: #1F3A5F;
+  --teks-kaki: #EAF3FF;
+  --galat-latar: #FDECEA;
+  --galat-teks: #8A1F11;
+  --sukses-latar: #E5F3EC;
+  --sukses-teks: #1A5A41;
+  --radius: 12px;
+  --jarak: 1.25rem;
+  --bayangan: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --lebar-isi: 1100px;
+  --putih: #FFFFFF;
+  --wa: #128C4A;
+  --wa-gelap: #0E6E3A;
+}
+
+/*PERTEMUAN 10 : MODE GELAP
+  cukup menimpa variabel.
+  JavaScript menambahkan atau menghapus class "gelap" pada elemen body.
+  Warna tema diperbarui dengan menimpa nilai variabel CSS.*/
+body.gelap {
+  --utama: #BFDFFF;
+  --aksen: #7DB4EC;
+  --aksen-gelap: #A3CBF3;
+  --teks: #E8F0F8;
+  --teks-lembut: #A8B8C9;
+  --teks-tombol: #0F1B2A;
+  --latar: #0F1B2A;
+  --latar-alt: #172638;
+  --kartu: #1B2D42;
+  --garis: #2B405A;
+  --garis-isian: #44607F;
+  --kepala-tabel: #26405E;
+  --latar-kaki: #0A1320;
+  --galat-latar: #3A1C17;
+  --galat-teks: #F6B7AA;
+  --sukses-latar: #173229;
+  --sukses-teks: #A9E0C6;
+  --bayangan: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/*===================== 3. TIPOGRAFI DAN DASAR (PERTEMUAN 4) =====================*/
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--teks);
+  background: var(--latar);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Poppins", Arial, sans-serif;
+  line-height: 1.25;
+  color: var(--teks);
+}
+
+/*PERTEMUAN 6 :  JUDUL RESPONSIF
+  Ukuran judul menyesuaikan lebar layar menggunakan clamp().*/
+h2 {
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  margin-bottom: 0.5rem;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+a {
+  color: var(--aksen);
+}
+
+code {
+  font-family: "Courier New", monospace;
+  font-size: 0.95em;
+  background: var(--latar-alt);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+/*PERTEMUAN 5 : AKSESIBILITAS: FOKUS KEYBOARD
+  Menampilkan indikator fokus saat elemen dijangkau menggunakan tombol Tab.*/
+:focus-visible {
+  outline: 3px solid var(--aksen);
+  outline-offset: 2px;
+}
+
+/*AKSESIBILITAS: TEKS KHUSUS PEMBACA LAYAR*/
+.tersembunyi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/*AKSESIBILITAS: TAUTAN LANGSUNG KE KONTEN UTAMA 
+  Tautan "langsung ke isi utama" muncul saat mendapat fokus*/
+.lewati {
+  position: absolute;
+  left: -999px;
+  top: 0.75rem;
+  z-index: 100;
+  background: var(--aksen);
+  color: var(--teks-tombol);
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+}
+
+.lewati:focus {
+  left: 0.75rem;
+}
+
+main {
+  max-width: var(--lebar-isi);
+  margin: 0 auto;
+  padding: 0 var(--jarak);
+}
+
+section {
+  padding: 2.5rem 0;
+  scroll-margin-top: 80px;
+  /*Agar judul tidak tertutup header lengket*/
+}
+
+.pengantar {
+  color: var(--teks-lembut);
+  max-width: 65ch;
+  margin-bottom: 1.25rem;
+}
+
+/*===================== 4. TOMBOL =====================*/
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  /*Sasaran sentuh nyaman (PERTEMUAN 6)*/
+  padding: 0.7rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.tombol:active {
+  transform: scale(0.97);
+}
+
+.tombol-utama {
+  background: var(--aksen);
+  color: var(--teks-tombol);
+}
+
+.tombol-utama:hover {
+  background: var(--aksen-gelap);
+}
+
+.tombol-garis {
+  background: transparent;
+  border-color: var(--aksen);
+  color: var(--aksen);
+}
+
+.tombol-garis:hover {
+  background: var(--aksen);
+  color: var(--teks-tombol);
+}
+
+.tombol-ikon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--garis);
+  border-radius: 10px;
+  background: var(--latar-alt);
+  color: var(--teks);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/*===================== 5. HEADER DAN NAVIGASI (PERTEMUAN 5, 10) =====================*/
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem var(--jarak);
+  background: var(--kartu);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
+}
+
+.merek {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+.merek img {
+  width: 44px;
+  height: 44px;
+}
+
+header h1 {
+  font-size: 1.35rem;
+  color: var(--utama);
+}
+
+.tombol-kepala {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav {
+  width: 100%;
+}
+
+nav ul {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  list-style: none;
+  padding-bottom: 0.5rem;
+}
+
+/* NAVIGASI PONSEL
+   Menu disembunyikan sampai tombol hamburger menambahkan class "tampil".*/
+nav ul.tampil {
+  display: flex;
+}
+
+nav a {
+  display: block;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border-radius: 8px;
+  color: var(--teks);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  color: var(--aksen);
+  background: var(--latar-alt);
+}
+
+/*===================== 6. HERO (PERTEMUAN 5) =====================*/
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.label-kecil {
+  color: var(--aksen);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.hero h2 {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  margin-bottom: 1rem;
+}
+
+.hero-teks>p:not(.label-kecil) {
+  color: var(--teks-lembut);
+  margin-bottom: 1.5rem;
+}
+
+.hero-aksi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-foto img {
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+}
+
+/*===================== 7. TENTANG =====================*/
+.poin-unggul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  list-style: none;
+}
+
+.poin-unggul li {
+  background: var(--kartu);
+  border-radius: var(--radius);
+  padding: var(--jarak);
+  box-shadow: var(--bayangan);
+}
+
+.poin-unggul h3 {
+  color: var(--utama);
+  margin-bottom: 0.25rem;
+}
+
+/*===================== 8. MENU (ALAT SARING DAN KARTU (PERTEMUAN 4,5,6,10) =====================*/
+.alat-menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter button {
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--garis);
+  border-radius: 999px;
+  background: var(--kartu);
+  color: var(--teks);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter button:hover {
+  border-color: var(--aksen);
+}
+
+.filter button.aktif {
+  background: var(--teks);
+  border-color: var(--teks);
+  color: var(--latar);
+}
+
+/*===================== ALAT PENCARIAN DAN FILTER MENU =====================*/
+.alat-kanan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.alat-kanan input,
+.alat-kanan select {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--garis-isian);
+  border-radius: 8px;
+  background: var(--kartu);
+  color: var(--teks);
+  font: inherit;
+}
+
+/*===================== TAMPILAN MENU KOSONG =====================*/
+.menu-kosong {
+  text-align: center;
+  color: var(--teks-lembut);
+  padding: 2rem 0;
+}
+
+/*===================== KOMPONEN DAFTAR MENU =====================*/
+.grid-menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.kartu-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.9rem;
+  background: var(--kartu);
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+}
+
+.kartu-menu img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--latar-alt);
+}
+
+/*===================== KATEGORI DAN HARGA MENU =====================*/
+.kelas-kategori {
+  align-self: flex-start;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  background: var(--latar-alt);
+  color: var(--teks-lembut);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.kartu-menu h3+p {
+  flex-grow: 1;
+  color: var(--teks-lembut);
+  font-size: 0.95rem;
+}
+
+.harga {
+  font-weight: 700;
+  color: var(--aksen);
+}
+
+/*===================== TABEL JAM BUKA DAN PAKET =====================*/
+.dua-tabel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.bungkus-tabel {
+  position: relative;
+  overflow-x: auto;
+  background: var(--kartu);
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  font-size: 0.9rem;
+  color: var(--teks-lembut);
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+thead th {
+  background: var(--kepala-tabel);
+  color: var(--putih);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--latar-alt);
+}
+
+.angka {
+  text-align: right;
+}
+
+.catatan-tabel {
+  font-size: 0.85rem;
+  color: var(--teks-lembut);
+}
+
+/*===================== GALERI FOTO DAN VIDEO =====================*/
+.galeri {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.galeri figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.galeri img,
+.galeri video {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--latar-alt);
+}
+
+figcaption {
+  font-size: 0.85rem;
+  color: var(--teks-lembut);
+}
+
+/*===================== TESTIMONI DAN INFORMASI PROMOSI =====================*/
+.grid-testimoni {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.testimoni {
+  padding: var(--jarak);
+  background: var(--kartu);
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+}
+
+.testimoni blockquote {
+  font-style: italic;
+  margin-bottom: 0.75rem;
+}
+
+.sumber {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--teks-lembut);
+}
+
+.promo {
+  margin: 1rem 0;
+  padding: var(--jarak);
+  border: 2px dashed var(--aksen);
+  border-radius: var(--radius);
+  background: var(--latar-alt);
+}
+
+.promo h2 {
+  font-size: 1.1rem;
+  color: var(--aksen);
+}
+
+[hidden] {
+  display: none;
+}
+
+/*===================== FORMULIR PESANAN =====================*/
+#form-pesan {
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+fieldset {
+  padding: var(--jarak);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  background: var(--kartu);
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 700;
+  color: var(--utama);
+}
+
+fieldset label,
+.label-grup {
+  display: block;
+  margin: 1rem 0 0.35rem;
+  font-weight: 600;
+}
+
+fieldset> :first-child+label,
+legend+label {
+  margin-top: 0;
+}
+
+fieldset input[type="text"],
+fieldset input[type="tel"],
+fieldset input[type="number"],
+fieldset select,
+fieldset textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--garis-isian);
+  border-radius: 8px;
+  background: var(--latar);
+  color: var(--teks);
+  font: inherit;
+}
+
+fieldset textarea {
+  resize: vertical;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--galat-teks);
+  background: var(--galat-latar);
+}
+
+.petunjuk,
+.opsional {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--teks-lembut);
+}
+
+.pilihan-radio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.pilihan-radio label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+.perkiraan {
+  font-size: 1.1rem;
+}
+
+.perkiraan strong {
+  color: var(--aksen);
+}
+
+/*===================== PESAN DAN VALIDASI FORMULIR =====================*/
+.kotak-galat,
+.kotak-sukses {
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+}
+
+.kotak-galat {
+  background: var(--galat-latar);
+  color: var(--galat-teks);
+}
+
+.kotak-galat:empty {
+  display: none;
+}
+
+.kotak-galat ul {
+  margin: 0.4rem 0 0 1.25rem;
+}
+
+.kotak-sukses {
+  background: var(--sukses-latar);
+  color: var(--sukses-teks);
+}
+
+#form-pesan .tombol {
+  align-self: flex-start;
+}
+
+/*===================== TABEL PESANAN DAN INFORMASI KONTAK =====================*/
+#tabel-pesanan tfoot th,
+#tabel-pesanan tfoot td {
+  background: var(--latar-alt);
+  font-weight: 700;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--latar-alt);
+  color: var(--aksen);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tombol-hapus {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--galat-teks);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--galat-teks);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.tombol-hapus:hover {
+  background: var(--galat-latar);
+}
+
+.tabel-kosong {
+  margin: 1rem 0;
+  color: var(--teks-lembut);
+}
+
+#kosongkan {
+  margin-top: 1rem;
+}
+
+.kontak-isi {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.daftar-kontak {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+.daftar-kontak li {
+  padding: 0.9rem var(--jarak);
+  background: var(--kartu);
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+}
+
+.label-kontak {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--teks-lembut);
+}
+
+.peta iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border: 0;
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+}
+
+/*===================== BAGIAN FOOTER WEBSITE =====================*/
+footer {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 2.5rem var(--jarak) 5rem;
+  background: var(--latar-kaki);
+  color: var(--teks-kaki);
+}
+
+footer h3 {
+  margin-bottom: 0.5rem;
+  color: var(--teks-kaki);
+}
+
+footer ul {
+  list-style: none;
+}
+
+footer a {
+  color: var(--teks-kaki);
+}
+
+.hak-cipta {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.85rem;
+}
+
+/*===================== FITUR WHATSAPP MENGAMBANG =====================*/
+.wa-mengambang {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 20;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--wa);
+  color: var(--putih);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+.wa-mengambang:hover {
+  background: var(--wa-gelap);
+}
+
+/* =================== MEDIA QUERY DAN RESPONSIVITAS
+   Semua aturan di bagian ini menyesuaikan tata letak pada layar lebih lebar
+   atau lebih sempit. Gaya dasar di atas tetap menggunakan pendekatan mobile-first. ======================= */
+@media (max-width: 899px) {
+  .grid-menu {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .grid-menu {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .tombol-menu {
+    display: none;
+  }
+
+  nav {
+    order: 2;
+    width: auto;
+  }
+
+  .tombol-kepala {
+    order: 3;
+  }
+
+  nav ul {
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 0;
+  }
+
+  .hero {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero-teks,
+  .hero-foto {
+    flex: 1 1 340px;
+  }
+
+  .poin-unggul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .dua-tabel {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .galeri {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid-testimoni {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .kontak-isi {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  footer {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hak-cipta {
+    grid-column: 1 / -1;
+  }
+}
